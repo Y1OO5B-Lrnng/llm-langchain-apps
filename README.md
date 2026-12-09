@@ -13,12 +13,12 @@
 
 | 폴더 | 실습 내용 |
 |---|---|
-| labs_y1oo5b/langchain_web_chatbot/DayN | • `[Day1_3]`~`[Day1_7]`: CLI 페르소나 챗봇, 메모리와 `session_id`, Gradio 웹 UI, 스트리밍, AI 학습 튜터<br>• `ToolCalling_실무용_과제`: 쇼핑몰 상담, 회의실 예약, 매출 분석 에이전트로 도구 호출 → 실행 → 응답 반복<br>• `sequential_chain.py`: LCEL로 해외 고객 문의를 번역 → 요약 → 긴급도 → 답장 6단계 처리<br>• `과제_고객VOC분석`: Pydantic 구조화 출력, 전화번호 가리기<br>• `[Day5_1]`, `[Day5_2]`, `[Day5_과제]`: RAG 개념, 사내규정 문서 불러오기와 쪼개기, 도서관 책봇<br>• `[Day6_1]`: Retriever와 LCEL로 RAG 체인<br>• `hello_langgraph`: State, Node, Edge 2단계 그래프<br>• `[Day8_1]` 3개: 표 추출, 청킹, 검색 분리, 멀티모달 (비텍스트 RAG)<br>• `종합실습_소득세법_멀티RAG챗봇_워크북`: 소득세법 RAG + 세금 계산 + 라우터 + LangGraph + Gradio |
-| labs_y1oo5b/langchain_web_chatbot/과제 | • `lesson01_QnA챗봇_LCEL`: 첫 수업 Q&A 챗봇 실습. system 메시지로 정의, 이유, 쉬운 예시 3단계 답을 고정하고 `prompt \| llm \| parser`로 연결<br>• `Day1_Lesson1_Test`: LLM 기초 평가지 답안<br>• `Lesson1006_Practice`, `실습_이력서`: OutputParser와 Pydantic 파이프라인<br>• `도전과제_D1-4`: 페르소나 챗봇 통합본<br>• `실습_뉴스모니터링`: 뉴스 분류, 요약 구조화 출력<br>• `test`: `RunnableLambda`의 `invoke`, `batch` |
-| labs_y1oo5b/rag_parser | • `check_pdf_type.py`: 텍스트 PDF인지 스캔본인지 판별<br>• `step1_parse.py`: unstructured로 PDF를 Element로 분해하고 품질 점검<br>• `step2_langchain.py`, `main.py`: `UnstructuredLoader`로 LangChain Document 받기<br>• `test_key.py`: `.env` 키 읽기 확인 |
-| labs_y1oo5b/multimodal_rag | • `01_데이터추출__연습본`: unstructured `partition_pdf`(hi_res)로 PDF를 텍스트, 표, 이미지로 나누고 2000토큰씩 분할<br>• `02_요약생성__연습본`: 텍스트, 표 요약 체인(`batch`, `max_concurrency`)과 비전 모델 이미지 요약<br>• `03_임베딩_최종체인_연습`: `MultiVectorRetriever`로 요약은 Chroma, 원본은 docstore에 같은 `doc_id`로 넣고 멀티모달 최종 체인, 텍스트만 RAG와 Before/After 비교<br>• `모닝학습_데이터추출_시험`: 01을 주석만 보고 처음부터 다시 짠 시험 답안 |
-| labs_y1oo5b/fashion_rag | • `FashionRAG_멀티모달RAG_수업`: CLIP + Chroma로 패션 사진 500장 검색, 번역 체인 + 비전 체인으로 스타일 조언<br>• `FashionRAG_추가과제`: 검색 개수, 이미지로 이미지 검색, 가성비 스타일리스트 페르소나, 거리 필터, 확인 퀴즈<br>• `prepare_data.py`: Fashionpedia 앞 30장만 받기 |
-| labs_y1oo5b/streamlit_assistant | • `FashionRAG_Streamlit_수업`: Streamlit rerun, `session_state`, `cache_resource`, `form`<br>• `fashion_rag_core.py`(주방: 검색, LLM 호출) + `app.py`(홀: 화면)<br>• `app_practice.py`: OpenAI 없이 CLIP만으로 검색하는 앱 (슬라이더, 검색 기록)<br>• `hello_app.py`: rerun 체험 |
+| langchain_web_chatbot/DayN | • `[Day1_3]`~`[Day1_7]`: CLI 페르소나 챗봇, 메모리와 `session_id`, Gradio 웹 UI, 스트리밍, AI 학습 튜터<br>• `ToolCalling_실무용_과제`: 쇼핑몰 상담, 회의실 예약, 매출 분석 에이전트로 도구 호출 → 실행 → 응답 반복<br>• `sequential_chain.py`: LCEL로 해외 고객 문의를 번역 → 요약 → 긴급도 → 답장 6단계 처리<br>• `과제_고객VOC분석`: Pydantic 구조화 출력, 전화번호 가리기<br>• `[Day5_1]`, `[Day5_2]`, `[Day5_과제]`: RAG 개념, 사내규정 문서 불러오기와 쪼개기, 도서관 책봇<br>• `[Day6_1]`: Retriever와 LCEL로 RAG 체인<br>• `hello_langgraph`: State, Node, Edge 2단계 그래프<br>• `[Day8_1]` 3개: 표 추출, 청킹, 검색 분리, 멀티모달 (비텍스트 RAG)<br>• `종합실습_소득세법_멀티RAG챗봇_워크북`: 소득세법 RAG + 세금 계산 + 라우터 + LangGraph + Gradio |
+| langchain_web_chatbot/과제 | • `lesson01_QnA챗봇_LCEL`: 첫 수업 Q&A 챗봇 실습. system 메시지로 정의, 이유, 쉬운 예시 3단계 답을 고정하고 `prompt \| llm \| parser`로 연결<br>• `Day1_Lesson1_Test`: LLM 기초 평가지 답안<br>• `Lesson1006_Practice`, `실습_이력서`: OutputParser와 Pydantic 파이프라인<br>• `도전과제_D1-4`: 페르소나 챗봇 통합본<br>• `실습_뉴스모니터링`: 뉴스 분류, 요약 구조화 출력<br>• `test`: `RunnableLambda`의 `invoke`, `batch` |
+| rag_parser | • `check_pdf_type.py`: 텍스트 PDF인지 스캔본인지 판별<br>• `step1_parse.py`: unstructured로 PDF를 Element로 분해하고 품질 점검<br>• `step2_langchain.py`, `main.py`: `UnstructuredLoader`로 LangChain Document 받기<br>• `test_key.py`: `.env` 키 읽기 확인 |
+| multimodal_rag | • `01_데이터추출__연습본`: unstructured `partition_pdf`(hi_res)로 PDF를 텍스트, 표, 이미지로 나누고 2000토큰씩 분할<br>• `02_요약생성__연습본`: 텍스트, 표 요약 체인(`batch`, `max_concurrency`)과 비전 모델 이미지 요약<br>• `03_임베딩_최종체인_연습`: `MultiVectorRetriever`로 요약은 Chroma, 원본은 docstore에 같은 `doc_id`로 넣고 멀티모달 최종 체인, 텍스트만 RAG와 Before/After 비교<br>• `모닝학습_데이터추출_시험`: 01을 주석만 보고 처음부터 다시 짠 시험 답안 |
+| fashion_rag | • `FashionRAG_멀티모달RAG_수업`: CLIP + Chroma로 패션 사진 500장 검색, 번역 체인 + 비전 체인으로 스타일 조언<br>• `FashionRAG_추가과제`: 검색 개수, 이미지로 이미지 검색, 가성비 스타일리스트 페르소나, 거리 필터, 확인 퀴즈<br>• `prepare_data.py`: Fashionpedia 앞 30장만 받기 |
+| streamlit_assistant | • `FashionRAG_Streamlit_수업`: Streamlit rerun, `session_state`, `cache_resource`, `form`<br>• `fashion_rag_core.py`(주방: 검색, LLM 호출) + `app.py`(홀: 화면)<br>• `app_practice.py`: OpenAI 없이 CLIP만으로 검색하는 앱 (슬라이더, 검색 기록)<br>• `hello_app.py`: rerun 체험 |
 
 ### 폴더 사이 관계
 
@@ -251,31 +251,31 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 
 # langchain_web_chatbot
-cd labs_y1oo5b\langchain_web_chatbot
+cd langchain_web_chatbot
 pip install -r requirements.txt
 # .env에 OPENAI_API_KEY=... 를 넣고, VS Code에서 .py를 열어 "Run Cell"로 셀마다 실행
 
 # multimodal_rag (Poppler, Tesseract를 OS에 따로 설치하고 PATH에 넣어야 hi_res 추출이 됨)
-cd labs_y1oo5b\multimodal_rag
+cd multimodal_rag
 pip install -r requirements.txt
 copy .env.example .env                          # OPENAI_API_KEY 채우기
 # data\에 PDF를 넣고 01 → 02 → 03 순서로 셀 실행 (앞 노트북이 data\processed\*.pkl을 남김)
 # 02의 LLaVA 이미지 요약 셀은 선택. Ollama 실행 + ollama pull llava:7b 필요 (localhost:11434)
 
 # fashion_rag (Python 3.11)
-cd labs_y1oo5b\fashion_rag
+cd fashion_rag
 pip install -r requirements.txt
 copy .env.example .env                          # GEMINI_API_KEY 채우기 (Google AI Studio 무료 발급)
 python prepare_data.py                          # 사진 30장만 받기 (수업 노트북은 [6] 셀이 500장 받음)
 
 # streamlit_assistant (fashion_rag와 같은 환경 + streamlit)
-cd labs_y1oo5b\streamlit_assistant
+cd streamlit_assistant
 pip install streamlit
 streamlit run app_practice.py                   # OpenAI 없이 CLIP 검색만
 streamlit run app.py                            # http://localhost:8501 (.env에 OPENAI_API_KEY 필요)
 
 # rag_parser
-cd labs_y1oo5b\rag_parser
+cd rag_parser
 pip install -r requirements.txt
 python check_pdf_type.py
 python step1_parse.py
