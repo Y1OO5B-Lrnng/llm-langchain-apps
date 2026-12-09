@@ -1,7 +1,7 @@
 # llm-langchain-apps
 
 > LLM 단원 (백엔드 이전) · 2026-10-07
-> 실습 원본: [thatzcool/langchain-web-chatbot](https://github.com/thatzcool/langchain-web-chatbot), Slack으로 받은 노트북과 zip (rag-parser, FashionRAG, Streamlit)
+> 실습 원본: [thatzcool/langchain-web-chatbot](https://github.com/thatzcool/langchain-web-chatbot), Slack으로 받은 노트북과 zip (rag-parser, 멀티모달 RAG 연습본, FashionRAG, Streamlit)
 > 함께 본 저장소 (내 작업 없음): [thatzcool/ai_agent_chatbot_system](https://github.com/thatzcool/ai_agent_chatbot_system)
 
 - LangChain으로 프롬프트, 메모리, Tool Calling, RAG, 멀티모달 RAG를 차례로 만들고 Gradio, Streamlit 화면까지 붙인 LLM 실습.
@@ -14,8 +14,9 @@
 | 폴더 | 실습 내용 |
 |---|---|
 | labs_y1oo5b/langchain_web_chatbot/DayN | • `[Day1_3]`~`[Day1_7]`: CLI 페르소나 챗봇, 메모리와 `session_id`, Gradio 웹 UI, 스트리밍, AI 학습 튜터<br>• `ToolCalling_실무용_과제`: 쇼핑몰 상담, 회의실 예약, 매출 분석 에이전트로 도구 호출 → 실행 → 응답 반복<br>• `sequential_chain.py`: LCEL로 해외 고객 문의를 번역 → 요약 → 긴급도 → 답장 6단계 처리<br>• `과제_고객VOC분석`: Pydantic 구조화 출력, 전화번호 가리기<br>• `[Day5_1]`, `[Day5_2]`, `[Day5_과제]`: RAG 개념, 사내규정 문서 불러오기와 쪼개기, 도서관 책봇<br>• `[Day6_1]`: Retriever와 LCEL로 RAG 체인<br>• `hello_langgraph`: State, Node, Edge 2단계 그래프<br>• `[Day8_1]` 3개: 표 추출, 청킹, 검색 분리, 멀티모달 (비텍스트 RAG)<br>• `종합실습_소득세법_멀티RAG챗봇_워크북`: 소득세법 RAG + 세금 계산 + 라우터 + LangGraph + Gradio |
-| labs_y1oo5b/langchain_web_chatbot/과제 | • `Day1_Lesson1_Test`: LLM 기초 평가지 답안<br>• `Lesson1006_Practice`, `실습_이력서`: OutputParser와 Pydantic 파이프라인<br>• `도전과제_D1-4`: 페르소나 챗봇 통합본<br>• `실습_뉴스모니터링`: 뉴스 분류, 요약 구조화 출력<br>• `test`: `RunnableLambda`의 `invoke`, `batch` |
+| labs_y1oo5b/langchain_web_chatbot/과제 | • `lesson01_QnA챗봇_LCEL`: 첫 수업 Q&A 챗봇 실습. system 메시지로 정의, 이유, 쉬운 예시 3단계 답을 고정하고 `prompt \| llm \| parser`로 연결<br>• `Day1_Lesson1_Test`: LLM 기초 평가지 답안<br>• `Lesson1006_Practice`, `실습_이력서`: OutputParser와 Pydantic 파이프라인<br>• `도전과제_D1-4`: 페르소나 챗봇 통합본<br>• `실습_뉴스모니터링`: 뉴스 분류, 요약 구조화 출력<br>• `test`: `RunnableLambda`의 `invoke`, `batch` |
 | labs_y1oo5b/rag_parser | • `check_pdf_type.py`: 텍스트 PDF인지 스캔본인지 판별<br>• `step1_parse.py`: unstructured로 PDF를 Element로 분해하고 품질 점검<br>• `step2_langchain.py`, `main.py`: `UnstructuredLoader`로 LangChain Document 받기<br>• `test_key.py`: `.env` 키 읽기 확인 |
+| labs_y1oo5b/multimodal_rag | • `01_데이터추출__연습본`: unstructured `partition_pdf`(hi_res)로 PDF를 텍스트, 표, 이미지로 나누고 2000토큰씩 분할<br>• `02_요약생성__연습본`: 텍스트, 표 요약 체인(`batch`, `max_concurrency`)과 비전 모델 이미지 요약<br>• `03_임베딩_최종체인_연습`: `MultiVectorRetriever`로 요약은 Chroma, 원본은 docstore에 같은 `doc_id`로 넣고 멀티모달 최종 체인, 텍스트만 RAG와 Before/After 비교<br>• `모닝학습_데이터추출_시험`: 01을 주석만 보고 처음부터 다시 짠 시험 답안 |
 | labs_y1oo5b/fashion_rag | • `FashionRAG_멀티모달RAG_수업`: CLIP + Chroma로 패션 사진 500장 검색, 번역 체인 + 비전 체인으로 스타일 조언<br>• `FashionRAG_추가과제`: 검색 개수, 이미지로 이미지 검색, 가성비 스타일리스트 페르소나, 거리 필터, 확인 퀴즈<br>• `prepare_data.py`: Fashionpedia 앞 30장만 받기 |
 | labs_y1oo5b/streamlit_assistant | • `FashionRAG_Streamlit_수업`: Streamlit rerun, `session_state`, `cache_resource`, `form`<br>• `fashion_rag_core.py`(주방: 검색, LLM 호출) + `app.py`(홀: 화면)<br>• `app_practice.py`: OpenAI 없이 CLIP만으로 검색하는 앱 (슬라이더, 검색 기록)<br>• `hello_app.py`: rerun 체험 |
 
@@ -31,6 +32,11 @@ flowchart LR
         LG["hello_langgraph"] ==> W
     end
     RP["rag_parser<br>unstructured 파싱"] ==>|문서 파싱| D8
+    subgraph MM["multimodal_rag"]
+        M1["01 데이터추출"] -->|extracted.pkl| M2["02 요약생성"] -->|summaries.pkl| M3["03 임베딩, 최종체인"]
+        M1 -->|extracted.pkl| M3
+        MT["모닝학습 시험"] ==>|01을 다시 짬| M1
+    end
     subgraph FR["fashion_rag"]
         FC["멀티모달RAG_수업"]
         FH["추가과제"] -->|수업 노트북 셀을 읽어 실행| FC
@@ -111,6 +117,10 @@ flowchart LR
 
 ### 멀티모달 RAG
 
+- 다중 벡터 검색기(`MultiVectorRetriever`): 요약으로 찾고 원본을 넘김
+    - `vectorstore`(Chroma)에 요약문 임베딩, `docstore`(InMemoryStore)에 원본 텍스트, 표, base64 이미지를 넣고 같은 `doc_id`로 이음
+    - 도서관 색인 카드(요약)로 찾고 서가에서 책(원본)을 꺼내는 구조
+- 이미지는 비전 모델로 글 요약을 만들어 텍스트 임베딩으로 검색함. 표는 `infer_table_structure=True`로 뽑힌 것만 표 요약으로 감
 - CLIP: 이미지와 설명 글을 같은 벡터 공간에 놓이게 학습한 모델
     - 글 벡터와 가까운 이미지 벡터를 찾으면 텍스트로 이미지 검색이 됨. 영어 위주로 학습돼서 한국어 질문은 번역 후 검색
 - Chroma에 `embedding_function`(CLIP)과 `data_loader`를 주면 이미지 경로만 넣어도 임베딩, 저장을 알아서 함
@@ -216,6 +226,24 @@ system 메시지만 "저렴한 아이템으로 비슷한 느낌을 내는 스타
 `streamlit run 파일.py`로 따로 여는 웹 서버라서 .py 파일이 있어야 함. 노트북에선 `%%writefile`로 저장함.
 주방(`fashion_rag_core.py`)과 홀(`app.py`)을 나누면 화면 없이 노트북에서 주방 함수만 바로 실행해 볼 수 있고, 화면을 Gradio, FastAPI로 바꿔도 주방 코드는 그대로 씀.
 
+**17. (/multimodal_rag) 이미지를 왜 굳이 텍스트로 요약하나? (02 생각해 볼 질문 1)**
+
+질문은 글자로 들어오니까 이미지도 글자로 바꿔놔야 같은 텍스트 임베딩으로 비교가 됨. 이미지 그대로면 질문이랑 맞춰볼 방법이 없음.
+
+**18. (/multimodal_rag) 검색은 요약으로 하는데 답은 왜 원본으로 만드나? (02 질문 2, 03 질문 1·2)**
+
+요약은 찾는 용도지 답하는 용도가 X. 요약만 넘기면 표 숫자나 그림 디테일이 빠져서 LLM이 두루뭉술하게 답함. 특히 이미지는 원본 base64를 넘겨야 모델이 그림을 직접 봄.
+요약과 원본에 같은 `doc_id`를 안 붙이면 요약으로 찾아도 원본을 꺼낼 연결고리가 없어서 빈 결과나 엉뚱한 원본이 나옴. 청구기호 없는 색인 카드라 책을 못 찾는 거랑 같음.
+
+**19. (/multimodal_rag) `max_concurrency`를 100으로 올리면? (02 질문 3)**
+
+요청이 한꺼번에 몰려서 RateLimitError(429). 빨라지는 게 아니라 실패하고 재시도하느라 느려지고, 반복 실행으로 비용만 나감. 5 정도가 적당.
+
+**20. (/multimodal_rag) InMemoryStore는 커널을 끄면 사라지는데 서비스로 만들려면? (03 질문 3)**
+
+docstore를 디스크나 DB에 남는 걸로 바꿔야 함 (LocalFileStore, Redis 같은 것). 벡터 DB도 Chroma에 `persist_directory`를 줘서 파일로 저장해야 함.
+안 그러면 커널 켤 때마다 색인을 처음부터 다시 만들고 임베딩 비용도 또 나감.
+
 ## 실행 방법
 
 ```powershell
@@ -226,6 +254,13 @@ python -m venv .venv
 cd labs_y1oo5b\langchain_web_chatbot
 pip install -r requirements.txt
 # .env에 OPENAI_API_KEY=... 를 넣고, VS Code에서 .py를 열어 "Run Cell"로 셀마다 실행
+
+# multimodal_rag (Poppler, Tesseract를 OS에 따로 설치하고 PATH에 넣어야 hi_res 추출이 됨)
+cd labs_y1oo5b\multimodal_rag
+pip install -r requirements.txt
+copy .env.example .env                          # OPENAI_API_KEY 채우기
+# data\에 PDF를 넣고 01 → 02 → 03 순서로 셀 실행 (앞 노트북이 data\processed\*.pkl을 남김)
+# 02의 LLaVA 이미지 요약 셀은 선택. Ollama 실행 + ollama pull llava:7b 필요 (localhost:11434)
 
 # fashion_rag (Python 3.11)
 cd labs_y1oo5b\fashion_rag
@@ -249,6 +284,7 @@ python step1_parse.py
 - 올리지 않은 데이터. 다시 만들거나 받아야 함.
     - `fashion_dataset/`(사진 500장, 51MB), `img_vdb/`(Chroma 벡터 DB): 수업 노트북 [6], [9] 셀이나 앱 첫 실행 때 Hugging Face Fashionpedia에서 받아 만듦.
     - `소득세법_실습데이터.pdf`, 사내규정 문서, rag_parser `data/`: 수업 때 받은 자료라 올리지 않음.
+    - multimodal_rag `data/`: 01은 LayoutParser 논문 PDF(`layout-parser-paper.pdf`, arXiv 2103.15348), 모닝학습 시험은 직접 고른 PDF(`invest.pdf`)를 씀. PDF, 추출 그림(`figures/`), 중간 결과(`processed/*.pkl`)는 올리지 않음.
     - 노트북 출력 그림(rate_table.png, hello_langgraph.png 등)과 Streamlit 설명 그림: 출력과 함께 뺌.
 - 노트북 첫 셀의 `# %pip install ...`은 원래 매직 명령이라 주석으로 바꿔 둠. 필요하면 앞의 `# `를 지우고 실행.
     - langchain_web_chatbot의 requirements.txt(강사 원본)에는 gradio, langgraph, pydantic 등이 없어서 각 파일 첫 셀의 설치 줄로 더 깔아야 함.
