@@ -67,9 +67,7 @@ flowchart LR
 - `FashionRAG_추가과제`는 첫 셀이 `(1110)FashionRAG_멀티모달RAG_수업.ipynb` 파일을 읽어 셀을 다시 실행하는 구조. 이 저장소에는 .py로 바뀌어 있어서 그대로는 안 돌고, 원래 노트북과 같은 폴더에서 돌려야 함.
 - 데이터는 올리지 않음 (아래 실행 방법).
 
-## 이론 요약
-
-(맞는 용어 계층도 아티팩트가 아직 없음. 만들면 제목에 링크)
+## 이론 요약 ([LLM app 용어 계층도](https://claude.ai/artifact/WhCAywpafHQLphgXHpJyP8))
 
 ### 프롬프트와 LLM 호출
 
